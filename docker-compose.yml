@@ -1,0 +1,47 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lorekeeper-app
+    depends_on:
+      redis:
+        condition: service_started
+      setup:
+        condition: service_completed_successfully
+    env_file:
+      - .env
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    volumes:
+      - lorekeeper_storage:/var/www/laravel/storage
+    ports:
+      - "8000:80"
+    restart: unless-stopped
+
+  setup:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - redis
+    env_file:
+      - .env
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    volumes:
+      - lorekeeper_storage:/var/www/laravel/storage
+    command: sh /usr/local/bin/lk-setup.sh
+    stdin_open: true
+    tty: true
+    restart: "no"
+
+  redis:
+    image: redis:7-alpine
+    container_name: lorekeeper-redis
+    restart: unless-stopped
+
+volumes:
+  lorekeeper_storage:
