@@ -11,17 +11,6 @@ RUN apt-get update \
 RUN echo "ServerName localhost" > /etc/apache2/conf-available/servername.conf \
 	&& a2enconf servername
 
-WORKDIR /var/www
-
-RUN rm -rf laravel
-# Descarga el proyecto dentro de /app
-RUN git clone https://github.com/lk-arpg/lorekeeper laravel
-
-WORKDIR /var/www/laravel
-
-# Instala dependencias de Laravel (PHP)
-RUN composer install --no-interaction --prefer-dist --optimize-autoloader
-
 COPY scripts/setup.sh /usr/local/bin/lk-setup.sh
 RUN chmod +x /usr/local/bin/lk-setup.sh
 

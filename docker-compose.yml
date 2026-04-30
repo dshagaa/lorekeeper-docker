@@ -15,7 +15,7 @@ services:
       REDIS_HOST: redis
       REDIS_PORT: 6379
     volumes:
-      - lorekeeper_storage:/var/www/laravel/storage
+      - ./data:/var/www/laravel
     ports:
       - "8000:80"
     restart: unless-stopped
@@ -32,7 +32,7 @@ services:
       REDIS_HOST: redis
       REDIS_PORT: 6379
     volumes:
-      - lorekeeper_storage:/var/www/laravel/storage
+      - ./data:/var/www/laravel
     command: sh /usr/local/bin/lk-setup.sh
     stdin_open: true
     tty: true
@@ -42,6 +42,3 @@ services:
     image: redis:7-alpine
     container_name: lorekeeper-redis
     restart: unless-stopped
-
-volumes:
-  lorekeeper_storage:
